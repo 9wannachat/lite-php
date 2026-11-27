@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+if (PHP_VERSION_ID < 80200) {
+    fwrite(STDERR, "LitePHP requires PHP 8.2 or newer.\n");
+    exit(1);
+}
+try {
+    $app = require __DIR__ . '/bootstrap.php';
+    require __DIR__ . '/cli/Console.php';
+    exit((new LitePHP\Cli\Console(__DIR__, $app))->run(array_slice($argv, 1)));
+} catch (Throwable $error) {
+    fwrite(STDERR, $error->getMessage() . "\n");
+    exit(1);
+}

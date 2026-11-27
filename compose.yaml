@@ -1,0 +1,27 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: php
+    environment:
+      LITEPHP_DEBUG: "0"
+      LITEPHP_HOSTS: "${LITEPHP_HOSTS:-localhost,127.0.0.1,[::1]}"
+      LITEPHP_SECURE_COOKIES: "${LITEPHP_SECURE_COOKIES:-1}"
+      LITEPHP_EXAMPLE_NOTES: "${LITEPHP_EXAMPLE_NOTES:-0}"
+      LITEPHP_DATABASE_DSN: "${LITEPHP_DATABASE_DSN:-}"
+      LITEPHP_DATABASE_USER: "${LITEPHP_DATABASE_USER:-}"
+      LITEPHP_DATABASE_PASSWORD: "${LITEPHP_DATABASE_PASSWORD:-}"
+    volumes:
+      - storage:/srv/litephp/storage
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: web
+    depends_on:
+      - php
+    ports:
+      - "127.0.0.1:${LITEPHP_PORT:-8080}:8080"
+volumes:
+  storage:

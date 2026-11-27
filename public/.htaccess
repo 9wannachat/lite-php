@@ -1,0 +1,9 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule "(^|/)\." - [R=404,L]
+RewriteRule ^index\.php$ - [END]
+RewriteRule "\.php(?:/|$)" - [R=404,NC,L]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [END]
+RewriteRule ^ index.php [END]
