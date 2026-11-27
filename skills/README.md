@@ -54,3 +54,14 @@ Load only the relevant skill. Open its references only when needed for the task.
 - [visual-regression](visual-regression/SKILL.md) · Compare LitePHP gallery screenshots with reviewed baselines.
 - [browser-e2e](browser-e2e/SKILL.md) · Exercise LitePHP UI through browser-visible workflows.
 - [ux-review](ux-review/SKILL.md) · Review changed LitePHP screens against concrete user tasks.
+
+## Release and upgrade
+
+- [release-management](release-management/SKILL.md) · Prepare, verify, and record a LitePHP release.
+- [deployment-packaging](deployment-packaging/SKILL.md) · Package only approved runtime files into a clean LitePHP release.
+- [database-migration](database-migration/SKILL.md) · Plan and validate declarative schema changes across LitePHP databases.
+- [migration-safety](migration-safety/SKILL.md) · Review migration operations for automatic or operator-controlled execution.
+- [asset-cache-busting](asset-cache-busting/SKILL.md) · Verify logical asset paths and content-based cache invalidation.
+- [http-cache-management](http-cache-management/SKILL.md) · Set release-aware HTTP caching and review privacy boundaries.
+- [upgrade-testing](upgrade-testing/SKILL.md) · Verify release transitions and failure recovery with test deployments.
+- [rollback-recovery](rollback-recovery/SKILL.md) · Recover a failed LitePHP deployment without discarding persistent data.

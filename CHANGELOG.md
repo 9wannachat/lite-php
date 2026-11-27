@@ -2,6 +2,11 @@
 
 [ภาษาไทย](CHANGELOG.th.md)
 
+## 1.2.0
+
+- Added native directory and ZIP builds, release history, asset hashing, and portable deployments.
+- Added database migration policies, release detection, and scoped runtime state.
+
 ## 1.1.0
 
 - Added native PHP UI components, precompiled self-hosted assets, and an opt-in component gallery.

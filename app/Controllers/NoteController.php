@@ -7,12 +7,19 @@ namespace App\Controllers;
 use App\Repositories\NoteRepository;
 use LitePHP\Http\Request;
 use LitePHP\Http\Response;
+use LitePHP\Router\Router;
 use LitePHP\Validation\Validator;
 use LitePHP\View\View;
 
 final class NoteController
 {
-    public function __construct(private readonly NoteRepository $notes, private readonly View $view, private readonly Validator $validator)
+    public function __construct(
+        private readonly NoteRepository $notes,
+        private readonly View $view,
+        private readonly Validator $validator,
+        private readonly PageNavigation $navigation,
+        private readonly Router $router,
+    )
     {
     }
 
@@ -28,7 +35,7 @@ final class NoteController
             return $this->page($errors);
         }
         $this->notes->create(trim($request->input['title']));
-        return Response::redirect('/notes');
+        return Response::redirect($this->router->url('notes'));
     }
 
     public function update(Request $request): Response
@@ -42,7 +49,7 @@ final class NoteController
             return $this->page($errors);
         }
         $this->notes->update($id, trim($request->input['title']));
-        return Response::redirect('/notes');
+        return Response::redirect($this->router->url('notes'));
     }
 
     public function delete(Request $request): Response
@@ -52,7 +59,7 @@ final class NoteController
             return Response::html('Not Found', 404);
         }
         $this->notes->delete($id);
-        return Response::redirect('/notes');
+        return Response::redirect($this->router->url('notes'));
     }
 
     private function errors(Request $request): array
@@ -66,8 +73,8 @@ final class NoteController
             'notes' => $this->notes->all(),
             'errors' => $errors,
             'title' => 'Notes',
-            'navigation' => PageNavigation::links(),
-            'current' => '/notes',
+            'navigation' => $this->navigation->links(),
+            'current' => $this->router->url('notes'),
         ]),
             $errors === [] ? 200 : 422);
     }

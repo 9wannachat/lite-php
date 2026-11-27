@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace LitePHP\View;
 
+use LitePHP\Assets\Assets;
+use LitePHP\Http\BasePath;
+use LitePHP\Router\Router;
 use LitePHP\Security\Csrf;
 use LitePHP\Session\Session;
 use LogicException;
@@ -14,8 +17,29 @@ final class Template
     private ?string $active = null;
     private array $sections = [];
 
-    public function __construct(private readonly View $view, private readonly ?Session $session)
+    public function __construct(
+        private readonly View $view,
+        private readonly ?Session $session,
+        private readonly BasePath $base = new BasePath(),
+        private readonly ?Assets $assets = null,
+        private readonly ?Router $router = null,
+    )
     {
+    }
+
+    public function url(string $path): string
+    {
+        return $this->base->url($path);
+    }
+
+    public function route(string $name, array $parameters = []): string
+    {
+        return ($this->router ?? throw new LogicException('This view has no router.'))->url($name, $parameters);
+    }
+
+    public function asset(string $name): string
+    {
+        return ($this->assets ?? new Assets(dirname(__DIR__, 2), $this->base))->url($name);
     }
 
     public function escape(string|int|float|null $value): string

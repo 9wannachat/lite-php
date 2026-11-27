@@ -6,12 +6,18 @@ namespace App\Controllers;
 
 use LitePHP\Http\Request;
 use LitePHP\Http\Response;
+use LitePHP\Router\Router;
 use LitePHP\Validation\Validator;
 use LitePHP\View\View;
 
 final class GalleryController
 {
-    public function __construct(private readonly View $view, private readonly Validator $validator)
+    public function __construct(
+        private readonly View $view,
+        private readonly Validator $validator,
+        private readonly PageNavigation $navigation,
+        private readonly Router $router,
+    )
     {
     }
 
@@ -23,8 +29,8 @@ final class GalleryController
             : [];
         $data = [
             'title' => 'Component gallery',
-            'navigation' => PageNavigation::links(),
-            'current' => '/ui',
+            'navigation' => $this->navigation->links(),
+            'current' => $this->router->url('ui.gallery'),
             'page' => ($request->query['page'] ?? null) === '2' ? 2 : 1,
             'name' => is_string($input) ? $input : '',
             'error' => isset($errors['name']) ? 'Enter a name of 1–80 characters.' : null,

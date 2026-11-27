@@ -69,5 +69,33 @@
     "public/assets/icons.svg": "87631ee089f7e06c9d0ae6b5a672180c701e095800e9125a3c429f9b0077ca3b",
     "public/assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "public/assets/noto-sans-thai.woff2": "1f5a173641bbcb3ca4fb0a986858b6b07f8cd5dd2ed61236b40548c7a3c7292f"
+  },
+  "sources": {
+    "resources/views/components/alert.php": "d3c16c3ea43c396107411375338777f2dfd6361c50770b720937de65a97e6e62",
+    "resources/views/components/badge.php": "2349aad5fb77d50f4e6f79e5eab7deffb014173740f8450ec766e2501884d1ae",
+    "resources/views/components/button.php": "321798ec7d08eba7f7d94b3f3f8f6bbabf84dfc783a0778e9b4882ddbe6cbb16",
+    "resources/views/components/checkbox.php": "f663813f1d418abeb7d5ef0b50116ebcbbbb2b7663907254af099f477555505f",
+    "resources/views/components/dropdown.php": "1b5a6db50c0e9ce57bbdb89d5bbe7dbd75d75182203e9bb899e0537cad995ceb",
+    "resources/views/components/empty.php": "93057438591a5f3ad15a330ebac64f79d971a8e8255f1260d2b1331d8a0a14fb",
+    "resources/views/components/error.php": "00dad63dde8be8ae452e7e635fd2d1defe9c6e2840895727f9aa6627ff27df0b",
+    "resources/views/components/icon.php": "42066417adfc4b495f0f198610983bf33eba0a0d8dc40aee21894e76ccd57fe0",
+    "resources/views/components/input.php": "e7e2e1a7d70abc1076b7685f06a1bd3f481802777c0275d950d2b87a8e38b95a",
+    "resources/views/components/loading.php": "6f6348d5063ef0a22f538ff92258f7e85201160e73afedb3ac7cee8fb10e59d7",
+    "resources/views/components/modal.php": "dd072dfa5eb992ba3a3ff3d5cb0aa8ba10df9fde737d4ab8c8c25f8dfe551f06",
+    "resources/views/components/navigation.php": "245cc8cb6f94e2d62a7c86a985ac41f479933fa0c9fdc5eb18f97069abf6ac60",
+    "resources/views/components/pagination.php": "b8379becee77b8d6c3c4117da2be77ab22c4646b844b66d2bb64c488bd1bca47",
+    "resources/views/components/select.php": "d678fffe0241f8fc9cea93533589ec201090a981f56216553499da52cbb8cc8e",
+    "resources/views/components/sidebar.php": "93e9697650035316da8a278a9eae552db3fe9791a7a90b9061fd40246bfaf444",
+    "resources/views/components/table.php": "d0b2141ef65d0c5c881895e4ecee51a3efe3b61db94d0c1a8d4c5901ede5f05b",
+    "resources/views/components/toast.php": "cbedc1ceb39c77e787431798267885170c8df5b21354a7ba59febb9f6c966ac7",
+    "resources/views/gallery-form.php": "a79d31643987c99503f441b7d29bffd4ff9c15d850f41ac9e0ffd66accf63cd8",
+    "resources/views/gallery.php": "063bfda257dce7272b439413f4a02bcc4e299be89aa0824d4f940cc28458812b",
+    "resources/views/home.php": "0b4a86bdabce7336c2c3a477b28cfdf8f97673174567067e99788c6b62ce5e6a",
+    "resources/views/layouts/app.php": "7830cdaa5f91eb36fce9fa5d183357485da5884f3824163d19cfe92a04b02c48",
+    "resources/views/notes.php": "2c942cfb39aae17535ce5629e4dab94af0ee2072d6c7b01f3cb7aad4145cd3ad",
+    "tools/frontend/build.mjs": "7b93a0cab57ca3433529fafaabd2d68d3c6e4c6e348c0d771bcbb80945a01c84",
+    "tools/frontend/input.css": "074edbb4f5dfa45f7114fdc06964528bf511e91f2940a97acf6e7366be281e78",
+    "tools/frontend/package-lock.json": "623e5e01fe2395fd68fcf5be1b2ee2c69c82114307b1e407b8c19282ccdfa6ed",
+    "tools/frontend/package.json": "317cfd4215a14910ed06839a563b01d6babaa8cc3e48c5e22b59e4c4e234b58c"
   }
 }

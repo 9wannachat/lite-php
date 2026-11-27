@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LitePHP\Router;
 
 use InvalidArgumentException;
+use LitePHP\Http\BasePath;
 use LitePHP\Http\Request;
 
 final class Router
@@ -14,6 +15,10 @@ final class Router
     private array $names = [];
     private string $prefix = '';
     private array $middleware = [];
+
+    public function __construct(private readonly BasePath $base = new BasePath())
+    {
+    }
 
     public function add(string|array $methods, string $path, mixed $handler, ?string $name = null,
         array $middleware = [], array $constraints = []): Route
@@ -49,7 +54,7 @@ final class Router
 
     public function url(string $name, array $params = []): string
     {
-        return ($this->names[$name] ?? throw new InvalidArgumentException("Unknown route $name."))->url($params);
+        return $this->base->url(($this->names[$name] ?? throw new InvalidArgumentException("Unknown route $name."))->url($params));
     }
 
     public function routes(): array
@@ -61,6 +66,10 @@ final class Router
     {
         $path = explode('?', $request->uri, 2)[0];
         if (!str_starts_with($path, '/') || str_starts_with($path, '//')) {
+            return [null, [], []];
+        }
+        $path = $this->base->strip($path);
+        if ($path === null) {
             return [null, [], []];
         }
         $path = rtrim($path, '/') ?: '/';

@@ -1,0 +1,4 @@
+# Portable assets are rewritten by the application root rules with END.
+# Reject requests to the physical public directory that enter here directly.
+RewriteEngine On
+RewriteRule ^ - [R=404,END]

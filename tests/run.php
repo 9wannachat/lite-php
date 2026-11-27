@@ -22,6 +22,8 @@ $test = static function (string $name, callable $check) use (&$failed, &$results
 require __DIR__ . '/architecture.php';
 require __DIR__ . '/framework.php';
 require __DIR__ . '/ui.php';
+require __DIR__ . '/releases.php';
+require __DIR__ . '/migrations.php';
 
 foreach ($results as [$stream, $line]) {
     fwrite($stream, $line);

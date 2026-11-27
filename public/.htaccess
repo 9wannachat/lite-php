@@ -1,9 +1,22 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php
+
 RewriteEngine On
-RewriteRule "(^|/)\." - [R=404,L]
+RewriteRule "(^|/)\." - [R=404,END]
 RewriteRule ^index\.php$ - [END]
-RewriteRule "\.php(?:/|$)" - [R=404,NC,L]
+RewriteCond %{REQUEST_FILENAME} !-l
 RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [END]
+RewriteRule "^assets/[a-z0-9-]+(\.[a-f0-9]{16})?\.(css|js|svg|woff2)$" - [END]
+RewriteRule "^assets(?:/|$)" - [R=404,END]
+RewriteRule "\.php(?:/|$)" - [R=404,NC,END]
+
 RewriteRule ^ index.php [END]
+
+<IfModule mod_headers.c>
+    <FilesMatch "^[a-z0-9-]+\.(css|js|svg|woff2)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "^[a-z0-9-]+\.[a-f0-9]{16}\.(css|js|svg|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>

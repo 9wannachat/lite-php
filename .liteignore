@@ -1,0 +1,3 @@
+# Additional exclusions applied after the runtime allowlist.
+# Paths are repository-relative glob patterns. A trailing slash excludes a subtree.
+# Production directories, credentials, and storage contents are already outside the allowlist.

@@ -5,19 +5,28 @@ declare(strict_types=1);
 namespace LitePHP\View;
 
 use InvalidArgumentException;
+use LitePHP\Assets\Assets;
+use LitePHP\Http\BasePath;
+use LitePHP\Router\Router;
 use LitePHP\Security\Path;
 use LitePHP\Session\Session;
 use Throwable;
 
 final class View
 {
-    public function __construct(private readonly string $directory, private readonly ?Session $session = null)
+    public function __construct(
+        private readonly string $directory,
+        private readonly ?Session $session = null,
+        private readonly BasePath $base = new BasePath(),
+        private readonly ?Assets $assets = null,
+        private readonly ?Router $router = null,
+    )
     {
     }
 
     public function render(string $name, array $data = []): string
     {
-        $template = new Template($this, $this->session);
+        $template = new Template($this, $this->session, $this->base, $this->assets, $this->router);
         $content = $this->include($name, $data, $template);
         return $template->finish($content, $data);
     }

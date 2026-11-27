@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -62,4 +62,21 @@ const files = {};
 for (const path of generated.sort()) {
     files[path] = createHash('sha256').update(readFileSync(join(root, path))).digest('hex');
 }
-writeFileSync(join(root, 'ASSETS.json'), JSON.stringify({versions, files}, null, 2) + '\n');
+function phpViews(directory) {
+    return readdirSync(join(root, directory), { withFileTypes: true }).flatMap((entry) => {
+        const path = directory + '/' + entry.name;
+        if (entry.isDirectory()) return phpViews(path);
+        if (entry.isFile() && entry.name.endsWith('.php')) return [path];
+        return [];
+    });
+}
+
+const sources = {};
+const sourcePaths = [
+    'tools/frontend/build.mjs', 'tools/frontend/input.css', 'tools/frontend/package.json',
+    'tools/frontend/package-lock.json', ...phpViews('resources/views'),
+];
+for (const path of sourcePaths.sort()) {
+    sources[path] = createHash('sha256').update(readFileSync(join(root, path))).digest('hex');
+}
+writeFileSync(join(root, 'ASSETS.json'), JSON.stringify({ versions, files, sources }, null, 2) + '\n');

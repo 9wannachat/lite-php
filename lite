@@ -11,9 +11,38 @@ if (PHP_VERSION_ID < 80200) {
     exit(1);
 }
 try {
-    $app = require __DIR__ . '/bootstrap.php';
+    $arguments = array_slice($argv, 1);
+    $command = $arguments[0] ?? 'help';
     require __DIR__ . '/cli/Console.php';
-    exit((new LitePHP\Cli\Console(__DIR__, $app))->run(array_slice($argv, 1)));
+    if (in_array($command, ['version', 'version:history'], true)) {
+        exit(LitePHP\Cli\Console::version(__DIR__, $arguments));
+    }
+    if (in_array($command, ['build', 'assets:build', 'assets:check', 'assets:watch', 'release:verify'], true)) {
+        $entry = __DIR__ . '/cli/ReleaseCommand.php';
+        if (!is_file($entry)) {
+            throw new RuntimeException('Build tools are available only in the development checkout. Run this command there.');
+        }
+        spl_autoload_register(static function (string $class): void {
+            $prefix = 'LitePHP\\Cli\\';
+            if (str_starts_with($class, $prefix)) {
+                $name = substr($class, strlen($prefix));
+                if (preg_match('/^[A-Za-z][A-Za-z0-9]*$/D', $name)) {
+                    require_once __DIR__ . '/cli/' . $name . '.php';
+                }
+            }
+        });
+        exit(LitePHP\Cli\ReleaseCommand::run(__DIR__, $arguments));
+    }
+    $app = require __DIR__ . '/bootstrap.php';
+    if ($command === 'migrate' || str_starts_with($command, 'migrate:')) {
+        $config = require __DIR__ . '/config/release.php';
+        if ($config['mode'] === 'disabled' && $command !== 'migrate:status') {
+            throw new RuntimeException('Set migration mode to manual before running a migration command.');
+        }
+        exit(LitePHP\Database\Migration\MigrationCommand::run($arguments,
+            $app->container->get(LitePHP\Database\Migration\Migrator::class), LitePHP\Release\UpgradeManager::approvals($config)));
+    }
+    exit((new LitePHP\Cli\Console(__DIR__, $app))->run($arguments));
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
     exit(1);

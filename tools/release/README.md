@@ -2,11 +2,15 @@
 
 [ภาษาไทย](README.th.md)
 
-1. Extract the archive to a private application directory. Configure Apache or Nginx to serve the public directory and to execute public/index.php through PHP 8.2 or newer.
-2. Set LITEPHP_HOSTS to the allowed domain names without ports. Preserve the default settings that disable debug mode, the gallery, and the demo. Keep HTTPS and secure cookies enabled when using sessions.
-3. Give the PHP worker write access to storage and its configured session path. Enable only the needed PHP extensions. A database and PDO driver are needed when the application uses data storage.
-4. Confirm GET / returns HTTP 200, /assets/app.css serves a stylesheet, and /ui, /.env, and /bootstrap.php return HTTP 404.
+Check the profile in RELEASE.json before copying files. Use PHP 8.2 or newer and the PHP extensions needed by your application.
 
-Use the included public/.htaccess for Apache with mod_rewrite, and adapt nginx.conf.example for Nginx with PHP-FPM. For fixed public_html hosting, copy only files from public into public_html and change its index.php bootstrap require to use the private app's absolute bootstrap.php path.
+- **Standard** Put the package in a private application directory and set the document root to public/. Configure PHP to run public/index.php. The included nginx.conf.example shows the Nginx configuration. Apache uses public/.htaccess with mod_rewrite.
+- **Portable** You can copy the package directory into an existing web root only after configuring and verifying server protection. Apache uses the root .htaccess and the guard in public/.htaccess. Configure the virtual host to honor the rewrite and deny rules. Nginx uses the provided nested nginx.conf.example or nginx-root.conf.example for a root mount. Adjust paths and the PHP-FPM upstream. If you cannot verify the allowlist, use standard deployment with a private directory.
 
-All assets are bundled and self-hosted. You can deploy with PHP and the web server alone. See [asset versions and checksums](ASSETS.json), [change history](CHANGELOG.md), and licenses/assets for third-party notices.
+Set LITEPHP_HOSTS to the allowed domains without ports. Override base path detection with LITEPHP_BASE_PATH if needed. Give each application a distinct LITEPHP_APP_ID or mount path and set LITEPHP_STORAGE_PATH to its own absolute private data directory with write access for PHP. Keep environment configuration, persistent data, and session files outside publicly accessible directories. Keep the debug, gallery, and demo flags disabled unless explicitly needed.
+
+When updating, keep the previous release, keep existing hashed assets available, copy assets and code first, and publish RELEASE.json last. For live systems, enable maintenance while copying or use a staged release switch on a host that supports it. Back up persistent state before risky migrations and verify the database schema before selecting a rollback release. The default manual mode does not run automatic migrations and uses the optional php lite migrate commands when an application needs them. Set each application's base path or application ID when running CLI migrations.
+
+Confirm the home URL returns HTTP 200, its assets load from the same mount path, and requests for .env, bootstrap.php, and storage are denied. Check php lite version to see the package and installed release when PHP CLI is available.
+
+Assets are bundled and ready to use. See [asset versions and checksums](ASSETS.json), [change history](CHANGELOG.md), and licenses/assets for notices.

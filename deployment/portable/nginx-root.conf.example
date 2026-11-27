@@ -1,0 +1,37 @@
+# Include inside a server block when the portable app occupies the domain
+# root. Mount-specific locations for other apps must precede these regexes.
+
+location ~ "^/assets/([a-z0-9-]+\.[a-f0-9]{16}\.(css|js|svg|woff2))$" {
+    alias /srv/www/litephp/public/assets/$1;
+    disable_symlinks on;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}
+
+location ~ "^/assets/([a-z0-9-]+\.(css|js|svg|woff2))$" {
+    alias /srv/www/litephp/public/assets/$1;
+    disable_symlinks on;
+    add_header Cache-Control "no-cache";
+}
+
+location /assets/ {
+    return 404;
+}
+
+location ~ (^|/)\. {
+    return 404;
+}
+
+location ~* "^/(?:assets|public|app|config|core|database|routes|resources|storage|licenses|tests|tools|skills|deployment|docs|cli)(?:/|$)" {
+    return 404;
+}
+
+location ~* "\.php(?:/|$)" {
+    return 404;
+}
+
+location / {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME /srv/www/litephp/public/index.php;
+    fastcgi_param LITEPHP_BASE_PATH "";
+    fastcgi_pass 127.0.0.1:9000;
+}

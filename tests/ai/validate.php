@@ -12,7 +12,9 @@ function validateAiConfiguration(string $root): array
         'apache-deployment', 'nginx-deployment', 'deployment-testing', 'performance-profiling', 'php-compatibility',
         'token-optimization', 'context-management', 'skill-authoring', 'agent-orchestration', 'documentation', 'frontend-ux',
         'frontend-development', 'tailwind-css', 'ui-components', 'design-system', 'responsive-design', 'accessibility',
-        'frontend-security', 'visual-regression', 'browser-e2e', 'ux-review'];
+        'frontend-security', 'visual-regression', 'browser-e2e', 'ux-review',
+        'release-management', 'deployment-packaging', 'database-migration', 'migration-safety', 'asset-cache-busting',
+        'http-cache-management', 'upgrade-testing', 'rollback-recovery'];
     $adapters = ['codex', 'claude-code', 'cursor', 'github-copilot', 'manual'];
     $rules = ['.ai/instructions/engineering.md', '.ai/instructions/security.md',
         '.ai/instructions/context.md', '.ai/workflows/development.md'];

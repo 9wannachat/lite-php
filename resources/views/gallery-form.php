@@ -1,4 +1,4 @@
-<form id="gallery-form" class="lp-stack" method="post" action="/ui" hx-post="/ui" hx-target="this" hx-swap="outerHTML" hx-indicator="#gallery-progress">
+<form id="gallery-form" class="lp-stack" method="post" action="<?= $view->escape($view->route('ui.submit')) ?>" hx-post="<?= $view->escape($view->route('ui.submit')) ?>" hx-target="this" hx-swap="outerHTML" hx-indicator="#gallery-progress">
     <?= $view->csrfField() ?>
     <?= $view->ui('input', ['id' => 'name', 'label' => 'Display name', 'value' => $name, 'error' => $error, 'required' => true]) ?>
     <?= $view->ui('select', ['id' => 'locale', 'label' => 'Language', 'options' => [

@@ -19,6 +19,50 @@ final class Console
     {
     }
 
+    public static function version(string $root, array $arguments): int
+    {
+        $command = array_shift($arguments);
+        if ($arguments !== []) {
+            throw new InvalidArgumentException('This command accepts no arguments.');
+        }
+        $config = require $root . '/config/release.php';
+        $manifest = self::jsonIfPresent($root . '/RELEASE.json');
+        $history = self::jsonIfPresent($root . '/dist/.build-history.json');
+        $installed = self::jsonIfPresent($config['storage'] . '/.litephp/installed.json');
+        if ($command === 'version:history') {
+            foreach ($history as $build) {
+                echo $build['built_at'], ' · ', $build['application_version'], ' · ', $build['id'], ' · ', $build['profile'], "\n";
+            }
+            if ($history === []) {
+                echo "No local build history.\n";
+            }
+            return 0;
+        }
+
+        $last = $history === [] ? [] : $history[array_key_last($history)];
+        echo 'Framework ', $manifest['framework_version'] ?? $config['framework_version'], "\n";
+        echo 'Application ', $manifest['application_version'] ?? $last['application_version'] ?? $config['application_version'], "\n";
+        echo 'Release ', $manifest['id'] ?? $config['direct_id'] ?? $last['id'] ?? '(direct deployment)', "\n";
+        echo 'Installed ', $installed['id'] ?? $installed['release_id'] ?? '(none recorded)', "\n";
+        return 0;
+    }
+
+    private static function jsonIfPresent(string $path): array
+    {
+        if (is_link($path)) {
+            throw new RuntimeException('Release metadata cannot be a symbolic link.');
+        }
+        if (!is_file($path)) {
+            return [];
+        }
+        $data = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+        if (!is_array($data)) {
+            throw new RuntimeException('Invalid release metadata.');
+        }
+
+        return $data;
+    }
+
     public function run(array $arguments): int
     {
         $command = array_shift($arguments) ?? 'help';
@@ -32,10 +76,12 @@ final class Console
 
         switch ($command) {
             case 'about':
-                echo "LitePHP 1.1.0\nPHP ", PHP_VERSION, "\n";
+                $config = require $this->root . '/config/release.php';
+                echo 'LitePHP ', $config['framework_version'], "\nPHP ", PHP_VERSION, "\n";
                 return 0;
             case 'doctor':
-                $writable = is_writable($this->root . '/storage');
+                $config = require $this->root . '/config/release.php';
+                $writable = is_writable($config['storage']);
                 echo 'Storage writable ', $writable ? "yes\n" : "no\n";
                 echo 'PDO drivers ', class_exists(\PDO::class) ? implode(', ', \PDO::getAvailableDrivers()) : 'unavailable', "\n";
                 echo 'Fileinfo ', class_exists(\finfo::class) ? "available\n" : "unavailable\n";
@@ -47,7 +93,10 @@ final class Console
                 }
                 return 0;
             case 'help':
-                echo "Usage: php lite about|doctor|route:list|create:<type> <ClassName>\n";
+                echo "Usage: php lite <command>\n";
+                echo "Application: about, doctor, route:list, create:<type>, migrate, migrate:status, migrate:rollback, migrate:resolve\n";
+                echo "Release: version, version:history, release:verify, build, assets:build, assets:check, assets:watch\n";
+                echo "Build options: --zip --assets --dry-run --output=PATH --profile=portable|standard --bump=patch|minor|major --version=VERSION\n";
                 echo 'Types: ', implode(', ', array_keys(self::GENERATORS)), "\n";
                 return 0;
             default:

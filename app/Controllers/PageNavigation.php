@@ -4,16 +4,22 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use LitePHP\Router\Router;
+
 final class PageNavigation
 {
-    public static function links(): array
+    public function __construct(private readonly Router $router)
     {
-        $links = [['href' => '/', 'label' => 'Home']];
+    }
+
+    public function links(): array
+    {
+        $links = [['href' => $this->router->url('home'), 'label' => 'Home']];
         if (getenv('LITEPHP_EXAMPLE_NOTES') === '1') {
-            $links[] = ['href' => '/notes', 'label' => 'Notes'];
+            $links[] = ['href' => $this->router->url('notes'), 'label' => 'Notes'];
         }
         if (getenv('LITEPHP_UI_GALLERY') === '1') {
-            $links[] = ['href' => '/ui', 'label' => 'Component gallery'];
+            $links[] = ['href' => $this->router->url('ui.gallery'), 'label' => 'Component gallery'];
         }
         return $links;
     }

@@ -23,6 +23,8 @@ trap 'exit 1' HUP INT TERM
 mkdir "$workspace/release"
 unzip -q "$1" -d "$workspace/release"
 site="$workspace/release"
+mkdir "$workspace/state"
+chmod 0777 "$workspace/state"
 sed 's/127\.0\.0\.1:9000/php:9000/' "$site/nginx.conf.example" > "$workspace/nginx.conf"
 
 cat > "$workspace/apache.conf" <<'APACHE'
@@ -45,6 +47,7 @@ APACHE
 
 docker network create "$identifier" >/dev/null
 docker run -d --name "$php_container" --network "$identifier" --network-alias php \
+    -e LITEPHP_STORAGE_PATH=/srv/litephp-state -v "$workspace/state:/srv/litephp-state" \
     -v "$site:/srv/litephp:ro" php:8.2-fpm >/dev/null
 docker run -d --name "$nginx_container" --network "$identifier" -p 127.0.0.1::8080 \
     -v "$site/public:/srv/litephp/public:ro" \
@@ -66,7 +69,7 @@ import time
 
 site = Path(sys.argv[1])
 manifest = json.loads((site / 'ASSETS.json').read_text())
-assert not any((site / path).exists() for path in ('tests', 'tools', '.ai', '.env', 'skills', 'cli', '.git', 'docker'))
+assert not any((site / path).exists() for path in ('tests', 'tools', '.ai', '.env', 'skills', '.git', 'docker'))
 assert sorted(p.name for p in (site / 'storage').iterdir()) == ['.gitkeep']
 for path, digest in manifest['files'].items():
     assert hashlib.sha256((site / path).read_bytes()).hexdigest() == digest, path

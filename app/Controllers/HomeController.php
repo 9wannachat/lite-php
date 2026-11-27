@@ -6,11 +6,16 @@ namespace App\Controllers;
 
 use LitePHP\Http\Request;
 use LitePHP\Http\Response;
+use LitePHP\Router\Router;
 use LitePHP\View\View;
 
 final class HomeController
 {
-    public function __construct(private readonly View $view)
+    public function __construct(
+        private readonly View $view,
+        private readonly PageNavigation $navigation,
+        private readonly Router $router,
+    )
     {
     }
 
@@ -18,8 +23,8 @@ final class HomeController
     {
         return Response::html($this->view->render('home', [
             'title' => 'Home',
-            'navigation' => PageNavigation::links(),
-            'current' => '/',
+            'navigation' => $this->navigation->links(),
+            'current' => $this->router->url('home'),
         ]));
     }
 }

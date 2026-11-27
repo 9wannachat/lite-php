@@ -38,7 +38,7 @@ $test('Gallery is disabled by default and the home page bundles same-origin asse
         $expect($app->handle(new Request('POST', '/ui', headers: $headers))->status, 404);
         $home = $app->handle(new Request('GET', '/', headers: $headers));
         $expect($home->status, 200);
-        $expect(str_contains($home->body, 'href="/assets/app.css"'), true);
+        $expect(str_contains($home->body, 'href="/assets/app.css?v='), true);
         $expect(str_contains($home->body, 'href="/ui"'), false);
         $expect(str_contains($home->headers['Content-Security-Policy'], "'unsafe-eval'"), false);
     } finally {

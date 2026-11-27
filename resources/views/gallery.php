@@ -14,7 +14,7 @@
         ? [['Studio North', 'English', 'Active'], ['ทีมออกแบบ', 'ภาษาไทย', 'Pending']]
         : [['Harbor Office', 'English', 'Active'], ['ทีมสนับสนุน', 'ภาษาไทย', 'Active']]]) ?>
     <?= $view->ui('pagination', ['page' => $page, 'pages' => 2,
-        'previous' => $page === 2 ? '/ui#data' : null, 'next' => $page === 1 ? '/ui?page=2#data' : null]) ?>
+        'previous' => $page === 2 ? $view->route('ui.gallery') . '#data' : null, 'next' => $page === 1 ? $view->route('ui.gallery') . '?page=2#data' : null]) ?>
 </section>
 <section class="lp-section" id="overlays" aria-labelledby="overlays-title">
     <h2 id="overlays-title">Overlays</h2>
@@ -22,7 +22,7 @@
         <?= $view->ui('button', ['label' => 'Open dialog', 'target' => 'sample-modal']) ?>
         <?= $view->ui('button', ['label' => 'Open drawer', 'target' => 'sample-drawer', 'variant' => 'neutral']) ?>
         <?= $view->ui('dropdown', ['label' => 'Jump to', 'links' => [
-            ['label' => 'Forms', 'href' => '/ui#forms'], ['label' => 'Data', 'href' => '/ui#data'],
+            ['label' => 'Forms', 'href' => $view->route('ui.gallery') . '#forms'], ['label' => 'Data', 'href' => $view->route('ui.gallery') . '#data'],
         ]]) ?>
     </div>
     <?= $view->ui('modal', ['id' => 'sample-modal', 'title' => 'Example dialog', 'message' => 'Press Escape or choose Close to return to the trigger.']) ?>
