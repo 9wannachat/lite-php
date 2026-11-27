@@ -1,0 +1,73 @@
+{
+  "versions": {
+    "tailwindcss": {
+      "version": "4.3.5",
+      "license": "MIT",
+      "notice": "licenses/assets/tailwindcss.txt"
+    },
+    "@tailwindcss/cli": {
+      "version": "4.3.5",
+      "license": "MIT",
+      "notice": "licenses/assets/tailwind-cli.txt"
+    },
+    "daisyui": {
+      "version": "5.8.3",
+      "license": "MIT",
+      "notice": "licenses/assets/daisyui.txt"
+    },
+    "@alpinejs/csp": {
+      "version": "3.17.5",
+      "license": "MIT",
+      "notice": "licenses/assets/alpine-csp.txt"
+    },
+    "@vue/reactivity": {
+      "version": "3.5.46",
+      "license": "MIT",
+      "notice": "licenses/assets/vue-reactivity.txt"
+    },
+    "@vue/shared": {
+      "version": "3.5.46",
+      "license": "MIT",
+      "notice": "licenses/assets/vue-shared.txt"
+    },
+    "htmx.org": {
+      "version": "2.0.11",
+      "license": "0BSD",
+      "notice": "licenses/assets/htmx.txt"
+    },
+    "lucide-static": {
+      "version": "1.82.0",
+      "license": "ISC",
+      "notice": "licenses/assets/lucide.txt"
+    },
+    "@fontsource-variable/inter": {
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "notice": "licenses/assets/inter.txt"
+    },
+    "@fontsource-variable/noto-sans-thai": {
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "notice": "licenses/assets/noto-sans-thai.txt"
+    }
+  },
+  "files": {
+    "licenses/assets/alpine-csp.txt": "08b7502da6e7aa1d0bbdc97d220fbf669b9366c61bd0f072238283c89bc4773a",
+    "licenses/assets/daisyui.txt": "8709e3ac65c84637c422dc8082b893d9997fce093751c77b2f1983bf29dbf9ea",
+    "licenses/assets/htmx.txt": "d3d2456f76414f2456104660ebd65aff1c04cd7966b942bdabd63f3cdb316a38",
+    "licenses/assets/inter.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "licenses/assets/lucide.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "licenses/assets/noto-sans-thai.txt": "bd85ada3eef71267263e0fd24a40ae20380015c7cf1afa0c27a4340b03431320",
+    "licenses/assets/tailwind-cli.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+    "licenses/assets/tailwindcss.txt": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+    "licenses/assets/vue-reactivity.txt": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175",
+    "licenses/assets/vue-shared.txt": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175",
+    "public/assets/alpine-csp.js": "48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36",
+    "public/assets/app.css": "c425f720a40138a851a51f4a714ff3cd83237a528734b892d7427265c96a36fc",
+    "public/assets/app.js": "e35b3210ca2ed9254822207db2f6acb5235c02fccfbf9db51404d05e5c144021",
+    "public/assets/htmx.js": "d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717",
+    "public/assets/icons.svg": "87631ee089f7e06c9d0ae6b5a672180c701e095800e9125a3c429f9b0077ca3b",
+    "public/assets/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "public/assets/noto-sans-thai.woff2": "1f5a173641bbcb3ca4fb0a986858b6b07f8cd5dd2ed61236b40548c7a3c7292f"
+  }
+}

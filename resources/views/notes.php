@@ -1,30 +1,25 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<title>Notes · LitePHP</title>
+<?php $view->layout('layouts/app'); ?>
 <h1>Notes</h1>
 <?php foreach ($errors['title'] ?? [] as $error): ?>
-    <p role="alert"><?= $view->escape($error['message']) ?></p>
+    <?= $view->ui('alert', ['message' => $error['message'], 'variant' => 'error']) ?>
 <?php endforeach ?>
-<form method="post" action="/notes">
+<form class="lp-stack" method="post" action="/notes">
     <?= $view->csrfField() ?>
-    <label>New note <input name="title" required maxlength="120"></label>
-    <button>Create</button>
+    <?= $view->ui('input', ['id' => 'new-note', 'name' => 'title', 'label' => 'New note', 'required' => true, 'maxLength' => 120]) ?>
+    <?= $view->ui('button', ['label' => 'Create', 'type' => 'submit']) ?>
 </form>
-<ul>
+<ul class="lp-notes">
 <?php foreach ($notes as $note): ?>
     <li>
-        <form method="post" action="/notes/<?= $view->escape($note['id']) ?>">
+        <form class="lp-stack" method="post" action="/notes/<?= $view->escape($note['id']) ?>">
             <?= $view->csrfField() ?>
-            <label>Title <input name="title" value="<?= $view->escape($note['title']) ?>" required maxlength="120"></label>
-            <button>Save</button>
+            <?= $view->ui('input', ['id' => 'note-' . $note['id'], 'name' => 'title', 'label' => 'Title', 'value' => $note['title'], 'required' => true, 'maxLength' => 120]) ?>
+            <?= $view->ui('button', ['label' => 'Save', 'type' => 'submit']) ?>
         </form>
-        <form method="post" action="/notes/<?= $view->escape($note['id']) ?>/delete">
+        <form class="lp-stack" method="post" action="/notes/<?= $view->escape($note['id']) ?>/delete">
             <?= $view->csrfField() ?>
-            <button>Delete note <?= $view->escape($note['id']) ?></button>
+            <?= $view->ui('button', ['label' => 'Delete note ' . $note['id'], 'type' => 'submit', 'variant' => 'error']) ?>
         </form>
     </li>
 <?php endforeach ?>
 </ul>
-<p><a href="/">Home</a></p>
-</html>

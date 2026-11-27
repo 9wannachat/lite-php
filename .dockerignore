@@ -4,3 +4,11 @@
 !.env.example
 storage/*
 !storage/.gitkeep
+.ai
+.github
+skills
+tests
+tools
+dist
+AGENTS.md
+CLAUDE.md

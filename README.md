@@ -4,7 +4,7 @@
 
 Lightweight. Dependency-free. Deployment-ready.
 
-LitePHP 1.0 is a small PHP 8.2+ application framework with a native router, constructor injection, PDO queries, PHP templates, and opt-in session and security components. The runtime uses PHP and its documented extensions. Composer, npm, and frontend builds are unnecessary.
+LitePHP 1.1 is a small PHP 8.2+ application framework with a native router, constructor injection, PDO queries, PHP templates, and opt-in session and security components. The runtime uses PHP and its documented extensions. Composer, npm, and frontend builds are unnecessary.
 
 ## Quick start
 
@@ -22,6 +22,7 @@ The example home page works without a database. Enable the SQLite notes example 
 
 - [Installation, configuration, examples, and CLI](docs/installation.md)
 - [Architecture](docs/architecture.md)
+- [Frontend and components](docs/frontend.md)
 - [AI-assisted development](docs/ai-development.md)
 - [Controllers, HTTP, routing, and middleware](docs/routing.md)
 - [PDO, models, and validation](docs/database.md)

@@ -44,3 +44,13 @@ Put the project under a private directory such as /home/account/litephp. Copy pu
 ## Smoke check
 
 Request the home URL, a missing route, and a private path such as /.env or /bootstrap.php. Expect status 200 for the home page and 404 for the other URLs. If you enabled the notes example, create, update, and delete a row using the web form to confirm PHP can write to the configured database.
+
+## Production ZIP
+
+Run this on a development machine with PHP and its Zip extension.
+
+    php tools/release/build.php
+
+The output is dist/litephp-1.1.0.zip. The script prints the archive SHA-256 and verifies the bundled asset checksums. Extract into a private project directory and point Apache or Nginx at public, following the included README. Production does not need PHP Zip, Docker, Node, npm, an asset compilation step, or a CDN. Browser dependencies and development tooling are excluded except for the exact bundled runtime assets and license notices.
+
+On a development machine with Docker, unzip, and Python 3, run sh tools/release/smoke.sh dist/litephp-1.1.0.zip to verify the clean archive on Apache and Nginx. The script uses disposable containers with no production dependency installation.

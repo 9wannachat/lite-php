@@ -3,3 +3,7 @@
 !/.env.example
 /storage/*
 !/storage/.gitkeep
+
+/tools/frontend/node_modules/
+/tests/browser/actual/
+/dist/

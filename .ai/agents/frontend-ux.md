@@ -10,4 +10,4 @@ Check form feedback, keyboard access, responsive behavior, and contextual escapi
 
 ## Constraints
 
-Keep app logic outside templates and preserve the no-build runtime.
+Reuse existing components and tokens. Justify and obtain approval for additions. Keep app logic outside templates and preserve the no-build runtime.

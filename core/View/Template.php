@@ -23,6 +23,13 @@ final class Template
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 
+    public function ui(string $name, array $props = []): string
+    {
+        $props = Components::validate($name, $props);
+        $template = $name === 'drawer' ? 'modal' : $name;
+        return $this->view->include('components/' . $template, ['props' => $props, 'component' => $name], $this);
+    }
+
     public function layout(string $name): void
     {
         $this->layout = $name;

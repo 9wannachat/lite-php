@@ -2,7 +2,7 @@
 
 [English](README.md) · ไทย
 
-LitePHP 1.0 เป็นเฟรมเวิร์ก PHP 8.2+ ขนาดเล็ก มี router, constructor injection, PDO, PHP templates และส่วนเสริมสำหรับ session และความปลอดภัย ใช้ PHP กับส่วนขยายตามฟีเจอร์ที่เปิดใช้ จึง deploy ได้โดยไม่ต้องติดตั้ง Composer, npm หรือ build frontend
+LitePHP 1.1 เป็นเฟรมเวิร์ก PHP 8.2+ ขนาดเล็ก มี router, constructor injection, PDO, PHP templates และส่วนเสริมสำหรับ session และความปลอดภัย ใช้ PHP กับส่วนขยายตามฟีเจอร์ที่เปิดใช้ จึง deploy ได้โดยไม่ต้องติดตั้ง Composer, npm หรือ build frontend
 
 ## เริ่มใช้งาน
 
@@ -22,6 +22,7 @@ LitePHP 1.0 เป็นเฟรมเวิร์ก PHP 8.2+ ขนาดเ�
 
 - [การติดตั้ง ตั้งค่า ตัวอย่าง และ CLI](docs/th/installation.md)
 - [สถาปัตยกรรม](docs/th/architecture.md)
+- [Frontend และ UI components](docs/th/frontend.md)
 - [การพัฒนาด้วยเครื่องมือ AI](docs/th/ai-development.md)
 - [Controller, HTTP, routing และ middleware](docs/th/routing.md)
 - [PDO, model และการตรวจข้อมูล](docs/th/database.md)

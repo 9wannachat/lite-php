@@ -2,6 +2,11 @@
 
 [ภาษาไทย](CHANGELOG.th.md)
 
+## 1.1.0
+
+- Added native PHP UI components, precompiled self-hosted assets, and an opt-in component gallery.
+- Added browser quality checks and an allowlisted production ZIP build.
+
 ## 1.0.0
 
 - M0: Established the project layout, architecture, and native PHP test runner.

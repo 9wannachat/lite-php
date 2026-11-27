@@ -63,3 +63,13 @@ LitePHP deploy ได้ทั้งด้วย Docker Compose และด้�
 ## ตรวจหลัง deploy
 
 เปิดหน้าแรกและตรวจว่าได้ HTTP 200 จากนั้นลองเปิด route ที่ไม่มีอยู่ รวมถึง /.env และ /bootstrap.php ซึ่งควรได้ HTTP 404 หากเปิดตัวอย่าง Notes ให้ลองสร้าง แก้ไข และลบโน้ตผ่านฟอร์ม เพื่อตรวจว่า PHP เขียนฐานข้อมูลได้
+
+## ZIP สำหรับ production
+
+สร้างแพ็กเกจบนเครื่องพัฒนาที่มี PHP และส่วนขยาย Zip
+
+    php tools/release/build.php
+
+ไฟล์ที่ได้คือ dist/litephp-1.1.0.zip พร้อม SHA-256 ในผลคำสั่ง ตัวสร้างตรวจ checksum ของ assets ก่อนแพ็ก แตก ZIP ในโฟลเดอร์ส่วนตัว และให้ Apache หรือ Nginx ชี้ไปที่ public ตาม README ในแพ็กเกจ เครื่อง production ใช้ PHP และส่วนขยายที่แอปต้องใช้ โดยไม่ต้องใช้ PHP Zip, Docker, Node, npm, การ compile assets หรือ CDN
+
+เครื่องพัฒนาที่มี Docker, unzip และ Python 3 สามารถรัน sh tools/release/smoke.sh dist/litephp-1.1.0.zip เพื่อตรวจ ZIP ที่แตกใหม่บน Apache และ Nginx สคริปต์ใช้คอนเทนเนอร์ชั่วคราวเพื่อทดสอบ

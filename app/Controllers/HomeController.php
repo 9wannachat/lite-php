@@ -6,12 +6,20 @@ namespace App\Controllers;
 
 use LitePHP\Http\Request;
 use LitePHP\Http\Response;
+use LitePHP\View\View;
 
 final class HomeController
 {
+    public function __construct(private readonly View $view)
+    {
+    }
+
     public function index(Request $request): Response
     {
-        $notes = getenv('LITEPHP_EXAMPLE_NOTES') === '1' ? '<p><a href="/notes">Open notes example</a></p>' : '';
-        return Response::html('<!doctype html><html lang="en"><meta charset="utf-8"><title>LitePHP</title><h1>LitePHP</h1><p>Lightweight. Dependency-free. Deployment-ready.</p>' . $notes . '</html>');
+        return Response::html($this->view->render('home', [
+            'title' => 'Home',
+            'navigation' => PageNavigation::links(),
+            'current' => '/',
+        ]));
     }
 }

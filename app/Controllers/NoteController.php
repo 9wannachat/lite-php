@@ -62,7 +62,13 @@ final class NoteController
 
     private function page(array $errors = []): Response
     {
-        return Response::html($this->view->render('notes', ['notes' => $this->notes->all(), 'errors' => $errors]),
+        return Response::html($this->view->render('notes', [
+            'notes' => $this->notes->all(),
+            'errors' => $errors,
+            'title' => 'Notes',
+            'navigation' => PageNavigation::links(),
+            'current' => '/notes',
+        ]),
             $errors === [] ? 200 : 422);
     }
 }

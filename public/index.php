@@ -2,6 +2,14 @@
 
 declare(strict_types=1);
 
+if (PHP_SAPI === 'cli-server') {
+    $path = explode('?', $_SERVER['REQUEST_URI'] ?? '/', 2)[0];
+    if (preg_match('~^/assets/[a-z0-9-]+\\.(?:css|js|svg|woff2)$~D', $path)
+        && is_file(__DIR__ . $path)) {
+        return false;
+    }
+}
+
 ini_set('display_errors', '0');
 
 try {

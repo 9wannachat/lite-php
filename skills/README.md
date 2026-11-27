@@ -41,3 +41,16 @@ Load only the relevant skill. Open its references only when needed for the task.
 - [agent-orchestration](agent-orchestration/SKILL.md) · Coordinate ownership and reviews across logical roles.
 - [documentation](documentation/SKILL.md) · Maintain runnable English and Thai LitePHP guides.
 - [frontend-ux](frontend-ux/SKILL.md) · Build accessible server-rendered LitePHP interactions.
+
+## Full-stack frontend
+
+- [frontend-development](frontend-development/SKILL.md) · Implement a LitePHP server-rendered user flow.
+- [tailwind-css](tailwind-css/SKILL.md) · Maintain the bundled Tailwind and daisyUI styles.
+- [ui-components](ui-components/SKILL.md) · Reuse or extend the validated PHP component API.
+- [design-system](design-system/SKILL.md) · Maintain consistent LitePHP component tokens and states.
+- [responsive-design](responsive-design/SKILL.md) · Verify responsive server-rendered layouts.
+- [accessibility](accessibility/SKILL.md) · Verify accessibility for LitePHP UI interactions.
+- [frontend-security](frontend-security/SKILL.md) · Review the browser trust boundary in LitePHP.
+- [visual-regression](visual-regression/SKILL.md) · Compare LitePHP gallery screenshots with reviewed baselines.
+- [browser-e2e](browser-e2e/SKILL.md) · Exercise LitePHP UI through browser-visible workflows.
+- [ux-review](ux-review/SKILL.md) · Review changed LitePHP screens against concrete user tasks.

@@ -32,7 +32,7 @@ final class Console
 
         switch ($command) {
             case 'about':
-                echo "LitePHP 1.0.0\nPHP ", PHP_VERSION, "\n";
+                echo "LitePHP 1.1.0\nPHP ", PHP_VERSION, "\n";
                 return 0;
             case 'doctor':
                 $writable = is_writable($this->root . '/storage');
