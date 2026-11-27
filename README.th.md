@@ -22,6 +22,7 @@ LitePHP 1.0 เป็นเฟรมเวิร์ก PHP 8.2+ ขนาดเ�
 
 - [การติดตั้ง ตั้งค่า ตัวอย่าง และ CLI](docs/th/installation.md)
 - [สถาปัตยกรรม](docs/th/architecture.md)
+- [การพัฒนาด้วยเครื่องมือ AI](docs/th/ai-development.md)
 - [Controller, HTTP, routing และ middleware](docs/th/routing.md)
 - [PDO, model และการตรวจข้อมูล](docs/th/database.md)
 - [View, session, การยืนยันตัวตน และความปลอดภัย](docs/th/security.md)

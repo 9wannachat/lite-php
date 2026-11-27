@@ -22,6 +22,7 @@ The example home page works without a database. Enable the SQLite notes example 
 
 - [Installation, configuration, examples, and CLI](docs/installation.md)
 - [Architecture](docs/architecture.md)
+- [AI-assisted development](docs/ai-development.md)
 - [Controllers, HTTP, routing, and middleware](docs/routing.md)
 - [PDO, models, and validation](docs/database.md)
 - [Views, sessions, authentication, and security](docs/security.md)

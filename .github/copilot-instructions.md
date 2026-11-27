@@ -1,0 +1,1 @@
+Read and follow [AGENTS.md](../AGENTS.md) from the repository root before planning or editing. Its linked workflow defines the approval gate. If the client does not load Markdown links, explicitly open the referenced file.
